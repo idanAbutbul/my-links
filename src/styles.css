@@ -17,6 +17,9 @@
   --tag-personal: #e5dbff;
   --tag-text: #1c2230;
 
+  --highlight-bg: #ffe066;
+  --highlight-text: #1c2230;
+
   color-scheme: light;
 }
 
@@ -37,6 +40,9 @@
   --tag-community: #4d2323;
   --tag-personal: #362a5c;
   --tag-text: #e7eaf0;
+
+  --highlight-bg: #e6c229;
+  --highlight-text: #0f1218;
 
   color-scheme: dark;
 }
@@ -249,6 +255,15 @@ h1 {
   margin: 0;
   color: var(--muted);
   flex-grow: 1;
+}
+
+.highlight {
+  background: var(--highlight-bg);
+  color: var(--highlight-text);
+  border-radius: 3px;
+  padding-inline: 0.1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .card-footer {

@@ -38,6 +38,33 @@ function getFilteredLinks() {
   });
 }
 
+/* ---------- הדגשת התאמות ---------- */
+
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// מחזיר צמתי DOM שבהם כל התאמה לחיפוש עטופה ב-<mark> (ללא innerHTML)
+function highlight(text, query) {
+  const q = query.trim();
+  if (!q) return [document.createTextNode(text)];
+  // split עם קבוצה לוכדת: אינדקסים אי-זוגיים הם ההתאמות
+  const parts = text.split(new RegExp(`(${escapeRegExp(q)})`, "gi"));
+  const nodes = [];
+  parts.forEach((part, i) => {
+    if (!part) return;
+    if (i % 2 === 0) {
+      nodes.push(document.createTextNode(part));
+    } else {
+      const mark = document.createElement("mark");
+      mark.className = "highlight";
+      mark.textContent = part;
+      nodes.push(mark);
+    }
+  });
+  return nodes;
+}
+
 /* ---------- רינדור ---------- */
 
 function createCard(link) {
@@ -54,12 +81,12 @@ function createCard(link) {
   anchor.href = link.url;
   anchor.target = "_blank";
   anchor.rel = "noopener noreferrer";
-  anchor.textContent = link.title;
+  anchor.append(...highlight(link.title, state.query));
   title.append(anchor);
 
   const desc = document.createElement("p");
   desc.className = "card-desc";
-  desc.textContent = link.description;
+  desc.append(...highlight(link.description, state.query));
 
   const footer = document.createElement("div");
   footer.className = "card-footer";
